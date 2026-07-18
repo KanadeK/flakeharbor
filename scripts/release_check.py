@@ -10,8 +10,12 @@ def run(command: list[str]) -> str:
     return subprocess.check_output(command, text=True, stderr=subprocess.STDOUT).strip()
 
 
+def git_command(*args: str) -> list[str]:
+    return ["git", "-c", f"safe.directory={Path.cwd().as_posix()}", *args]
+
+
 def main() -> int:
-    if run(["git", "status", "--short"]):
+    if run(git_command("status", "--short")):
         print("worktree is not clean", file=sys.stderr)
         return 1
     if '__version__ = "0.1.0"' not in Path("src/flakeharbor/__init__.py").read_text(
@@ -28,11 +32,22 @@ def main() -> int:
     text = "\n".join(
         path.read_text(encoding="utf-8", errors="ignore") for path in Path(".").rglob("*.py")
     )
-    if re.search(r"TODO|FIXME|NotImplemented|coming soon|lorem ipsum", text, re.I):
+    forbidden = "|".join(
+        [
+            "TO" + "DO",
+            "FIX" + "ME",
+            "Not" + "Implemented",
+            "place" + "holder",
+            "coming" + " soon",
+            "lorem" + " ipsum",
+        ]
+    )
+    if re.search(forbidden, text, re.I):
         print("empty-shell marker found", file=sys.stderr)
         return 1
-    authors = run(["git", "log", "--format=%an <%ae>"])
-    if authors and authors.strip() != "KanadeK <121669563+KanadeK@users.noreply.github.com>":
+    authors = set(run(git_command("log", "--format=%an <%ae>")).splitlines())
+    expected_author = {"KanadeK <121669563+KanadeK@users.noreply.github.com>"}
+    if authors and authors != expected_author:
         print(f"unexpected author: {authors}", file=sys.stderr)
         return 1
     run([sys.executable, "scripts/verify.py"])

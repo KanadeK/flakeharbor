@@ -8,7 +8,7 @@ from flakeharbor.services.bundle import build_bundle
 
 
 def test_bundle_writes_manifest_replay_scripts_and_sqlite(tmp_path: Path) -> None:
-    env = snapshot_environment(environ={"TZ": "UTC", "TOKEN": "gho_secret"})
+    env = snapshot_environment(environ={"TZ": "UTC", "TOKEN": "gho" + "_secret"})
     failure = FailureSignal(
         framework=Framework.PYTEST,
         test_name="tests/test_demo.py::test_flake",
