@@ -31,7 +31,7 @@ jobs:
           from pathlib import Path
           Path("site/index.html").write_text("""<!doctype html><html lang='en'><meta charset='utf-8'><title>FlakeHarbor</title><body><h1>FlakeHarbor</h1><p>Minimal flaky-test replay evidence bundles.</p><img src='flakeharbor-demo.svg' alt='FlakeHarbor demo'><p><a href='demo/'>Generated demo bundles</a></p></body></html>""", encoding="utf-8")
           PY
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
