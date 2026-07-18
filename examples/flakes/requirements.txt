@@ -1,0 +1,5 @@
+pytest==8.3.3
+pytest-randomly==3.15.0
+jest==29.7.0
+rust==1.79.0
+

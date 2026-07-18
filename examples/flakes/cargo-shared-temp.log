@@ -1,0 +1,13 @@
+running 2 tests
+test temp::uses_clean_dir ... FAILED
+test temp::writes_shared_file ... ok
+
+---- temp::uses_clean_dir stdout ----
+thread 'temp::uses_clean_dir' panicked at 'shared temp file already exists', src/temp.rs:33:9
+note: run with RUST_BACKTRACE=1
+seed=rust-temp-7
+RUST_TEST_THREADS=2
+
+failures:
+    temp::uses_clean_dir
+

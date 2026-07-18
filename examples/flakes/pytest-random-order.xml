@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="pytest" tests="2" failures="1">
+  <testcase classname="tests.test_order" name="test_uses_shared_state" file="examples/replay_cases/order_case/tests/test_order.py">
+    <failure message="AssertionError: expected empty cache">
+E AssertionError: expected empty cache
+tests/test_order.py:19: AssertionError
+PYTHONHASHSEED=4242
+order=tests/test_order.py::test_populates_cache,tests/test_order.py::test_uses_shared_state
+TOKEN=fixture-token-should-not-leak
+    </failure>
+  </testcase>
+</testsuite>

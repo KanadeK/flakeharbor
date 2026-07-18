@@ -1,0 +1,10 @@
+FAIL src/timezone.test.ts
+  ● renders close of business in local time
+
+    Expected: "17:00"
+    Received: "09:00"
+    at src/timezone.test.ts:42:18
+    seed=tz-2026
+    TZ=Pacific/Honolulu
+    COOKIE=sessionid=fixture-cookie-should-not-leak
+
