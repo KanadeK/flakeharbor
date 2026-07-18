@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-label="FlakeHarbor CLI demo output">
+  <rect width="960" height="420" fill="#101418"/>
+  <rect x="40" y="40" width="880" height="340" rx="8" fill="#171d23" stroke="#3d4852"/>
+  <text x="70" y="90" fill="#d7e0ea" font-family="Consolas, monospace" font-size="24">flakeharbor capture examples/flakes/pytest-random-order.xml</text>
+  <text x="70" y="140" fill="#7ee787" font-family="Consolas, monospace" font-size="20">manifest.json</text>
+  <text x="250" y="140" fill="#d7e0ea" font-family="Consolas, monospace" font-size="20">seed=4242 fingerprint=7a91 replay.sh replay.ps1</text>
+  <text x="70" y="190" fill="#7ee787" font-family="Consolas, monospace" font-size="20">privacy</text>
+  <text x="250" y="190" fill="#d7e0ea" font-family="Consolas, monospace" font-size="20">TOKEN=[REDACTED] COOKIE=[REDACTED]</text>
+  <text x="70" y="240" fill="#7ee787" font-family="Consolas, monospace" font-size="20">cluster</text>
+  <text x="250" y="240" fill="#d7e0ea" font-family="Consolas, monospace" font-size="20">same root cause grouped by stack + test + env</text>
+  <text x="70" y="310" fill="#f2cc60" font-family="Consolas, monospace" font-size="22">minimal replay evidence ready</text>
+</svg>
+
